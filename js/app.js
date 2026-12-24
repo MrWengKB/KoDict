@@ -311,7 +311,7 @@ async function hanjaCard(c) {
   if (e.rad) facts.append(row('부수', RAD(e.rad), e.st ? ` · ${e.st}획` : ''));
   if (e.edu) facts.append(row('구분', '한문 교육용 기초 한자'));
   const a = el('article', {}, el('div', { class: 'charhead' }, el('h1', { class: 'big', lang: 'ko' }, main), facts));
-  if (e.en && mode !== 'kk' && mode !== 'kz') a.append(el('p', { class: 'def', lang: 'en' }, ...latin(e.en.join('; '))));
+  if (e.en && mode !== 'kk' && mode !== 'kz') a.append(section(el('span', { lang: 'en' }, TITLE_OF.en), el('p', { class: 'def', lang: 'en' }, ...latin(e.en.join('; ')))));
   a.append(el('p', { class: 'out' }, out(CHIDICT, main, `ChiDict에서 ‘${main}’ 보기`)));
   const rest = group.filter(x => x !== main && x !== c && own(all, x)?.r.length);
   return [main !== c ? tip(`‘${c}’은(는) 한국에서 `, link(main), ' 자로 씁니다.') : null, a, rest.length ? tip('같은 글자의 다른 자형: ', ...joined(rest.map(x => link(x)))) : null].filter(Boolean);
@@ -443,7 +443,8 @@ function englishPage(word, e, langs) {
     return el('li', {}, linkIf(p.k), p.h ? el('span', { class: 'kana' }, p.h) : null);
   };
   for (const [pos, list] of groups) {
-    a.append(section(Labels.enPos(pos) || '뜻', el('ol', { class: 'trans' }, ...list.map(([, , g, terms]) =>
+    // 英文一侧的词性和 JaDict 一样用英文
+    a.append(section(el('span', { lang: 'en' }, pos || 'Meaning'), el('ol', { class: 'trans' }, ...list.map(([, , g, terms]) =>
       el('li', {}, g && el('p', { class: 'gloss', lang: 'en' }, g), el('ul', { class: 'words' }, ...terms.map(term)))))));
   }
   const add = s => s && a.append(s);
