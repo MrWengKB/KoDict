@@ -8,7 +8,7 @@
   --accent: #2b4a8b;
   --accent-text: #ffffff;
   --tint: #e6eaf5;
-  --serif: "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", Batang, "Songti SC", serif;
+  --serif: "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", Batang, "Songti SC", serif;
   --sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
   --sans-zh: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
@@ -211,3 +211,15 @@ footer button:disabled { color: var(--muted); text-decoration: none; cursor: def
 }
 /* 中文用中文字形 */
 body [lang=zh-CN] { font-family: var(--sans-zh); }
+
+/* 释义：韩语正文，中文、英文对应词加粗，解释用淡色 */
+.senses { margin-top: 1.4rem; }
+.senses .def + .def { margin-top: .15rem; }
+.def b { font-weight: 600; }
+.def.zh, .def.en { font-size: 1rem; }
+.def .exp { color: var(--muted); }
+.level { padding: .1rem .5rem; color: var(--accent); background: var(--tint); border-radius: 99px; }
+.pron { margin: .4rem 0 0; font-size: 1.05rem; }
+.simp { color: var(--muted); }
+.hanja a { font-size: 1.05rem; }
+h1 sup { margin-left: .2rem; font: 400 .9rem var(--sans); color: var(--muted); vertical-align: super; }

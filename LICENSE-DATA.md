@@ -15,9 +15,11 @@
 
 作者是各词条的编者，名单见原页面的“历史”。许可：CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 
-- 韩文版 https://ko.wiktionary.org/ ，经 https://kaikki.org/ 提取（`kowikt`）
-- 中文版 https://zh.wiktionary.org/ （`zhwikt`）
-- 英文版 https://en.wiktionary.org/ （`enwikt`）
+- 韩文版 https://ko.wiktionary.org/ ：释义经 https://kaikki.org/ 提取（`kowikt`），译语表取自官方数据包（`kowikt_tr`）
+- 中文版 https://zh.wiktionary.org/ ：韩语词条（`zhwikt`）、汉语词条的韩语译语（`zhwikt_tr`）
+- 英文版 https://en.wiktionary.org/ ：韩语词条（`enwikt`）、英文词条的韩语译语（`enwikt_tr`，以及 `dict/en-ko.jsonl`）
+- `en_pivot`：英文版译语表里同一义项下的韩语词和汉语词，由程序对应，未经人工核对，页面上有说明
+- 中文版里来源不明的旧格式成批页面（`{{朝字}}`）和只有汉字写法的机器人页面没有收入
 
 ## Unicode Unihan
 
