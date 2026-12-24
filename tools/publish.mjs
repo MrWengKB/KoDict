@@ -180,11 +180,12 @@ const enWords = path.join(ROOT, '../EnDict/data/words.txt');
 const known = fs.existsSync(enWords) ? new Set(fs.readFileSync(enWords, 'utf8').split('\n').map(l => enKey(l.replace(/\d$/, '')))) : null;
 const forms = new Map();
 words.forEach((r, i) => { for (const x of uniq([r.k, ...r.alt].map(fold))) { const l = forms.get(x); if (l) l.push(i); else forms.set(x, [i]); } });
-const locate = ([k, h]) => {
-  const l = forms.get(fold(k)) || [];
-  const m = h ? l.filter(i => words[i].hanja && fold(words[i].hanja) === fold(h)) : [];
-  const from = m.length ? m : h ? l.filter(i => !words[i].hanja) : l; // 汉字对不上的是同音词：围棋的 위기 不是危机
-  return from.length ? from.reduce((a, b) => (words[b].n > words[a].n ? b : a)) : null;
+/** 译词 → 词条行号；en 是所属的英文词。有几个汉字不同的同音词又分不清时返回 null，页面改为链接到词头 */
+const locate = ([k, h], en) => {
+  const l = forms.get(fold(k)) || [], top = a => (a.length ? a.reduce((a, b) => (words[b].n > words[a].n ? b : a)) : null);
+  if (h) { const m = l.filter(i => words[i].hanja && fold(words[i].hanja) === fold(h)); return top(m.length ? m : l.filter(i => !words[i].hanja)); }
+  if (new Set(l.map(i => words[i].hanja && fold(words[i].hanja))).size < 2) return top(l);
+  return top(l.filter(i => words[i].en.some(d => ` ${enKey(d.def || '').replace(/[^\p{L}\p{N}']+/gu, ' ')} `.includes(` ${en} `))));
 };
 const enSense = new Map(), enGloss = new Map(), enToken = new Map();
 let groups = 0, unknown = 0;
@@ -194,7 +195,7 @@ for (const [r, at] of lines('en-ko.jsonl')) {
   if (!k) continue;
   groups++;
   if (!enSense.has(k)) enSense.set(k, []);
-  enSense.get(k).push([r.en, r.pos || '', r.gloss || '', uniq(r.ko.map(x => locate(x) ?? JSON.stringify(x))).map(x => (typeof x === 'string' ? JSON.parse(x) : x))]);
+  enSense.get(k).push([r.en, r.pos || '', r.gloss || '', uniq(r.ko.map(x => locate(x, k) ?? JSON.stringify(x))).map(x => (typeof x === 'string' ? JSON.parse(x) : x))]);
 }
 const STOP = new Set("a an the to of in on at by for from with and or as is be it its that this which one's one oneself someone something etc e.g i.e esp not no into up out off".split(' '));
 words.forEach((r, i) => r.en.forEach((d, s) => (d.def || '').replace(/\([^()]*\)/g, ' ').split(/;|(?<!\d),(?!\d)/).forEach((x, j) => {
